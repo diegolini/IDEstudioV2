@@ -1,0 +1,42 @@
+a:=10;
+b:=3;
+saludo:="resultado:";
+T1:=a+b;
+T2:=T1*2;
+T3:=a/b;
+T4:=T2-T3;
+T5:=a%b;
+T6:=T4+T5;
+r:=T6;
+MOSTRAR saludo;
+MOSTRAR r;
+if (r>0) then GOTO L1;
+GOTO L2;
+L1:
+MOSTRAR "positivo";
+GOTO L3;
+L2:
+MOSTRAR "no positivo";
+L3:
+c:=0;
+L4:
+if (c<3) then GOTO L5;
+GOTO L6;
+L5:
+MOSTRAR c;
+T7:=c+1;
+c:=T7;
+GOTO L4;
+L6:
+i:=1;
+L7:
+if (i<=3) then GOTO L8;
+GOTO L9;
+L8:
+MOSTRAR i;
+i:=i+1;
+GOTO L7;
+L9:
+MOSTRAR "dame un numero:";
+LEER x;
+MOSTRAR x;

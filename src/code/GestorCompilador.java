@@ -3,6 +3,8 @@ package code;
 import code.editor.File;
 import static code.editor.File.errorTab;
 import code.intermedio.Generador3D;
+import code.intermedio.GeneradorASM;
+import code.intermedio.GeneradorCodigoASM;
 import code.intermedio.GeneradorCodigoIntermedio;
 import code.semantico.AnalizadorSemantico;
 import code.semantico.FiltroParentesis;
@@ -63,7 +65,10 @@ public class GestorCompilador {
         mostrarErroresEnConsola(consola);
 
         // 6. Generación 3D si todo está limpio
-        if (compilacionLimpia()) generarIntermedio(jTabbed, consola);
+        if (compilacionLimpia()) {
+            generarIntermedio(jTabbed, consola);
+            generarEnsamblador(jTabbed, consola);
+        }
     }
 
     // ── Helpers de estado ────────────────────────────────────────────────
@@ -97,6 +102,38 @@ public class GestorCompilador {
         } catch (Exception e) {
             consola.append("\n[Error al generar código intermedio]: " + e.getMessage() + "\n");
             LOG.log(Level.SEVERE, "Error al generar código intermedio", e);
+        }
+    }
+
+    // ── Generación de código ensamblador ─────────────────────────────────
+
+    private static void generarEnsamblador(JTabbedPane jTabbed, JTextArea consola) {
+        String ruta = File.getRutaArchivo(jTabbed, jTabbed.getSelectedIndex());
+        if (ruta == null) {
+            consola.append("\n[Info]: Guarda el archivo (.id) primero para generar el código ensamblador (.asm)\n");
+            return;
+        }
+
+        try {
+            GeneradorASM genASM = new GeneradorASM();
+            genASM.inicializar();
+            new GeneradorCodigoASM(genASM).generar(TokenTipo.FIN);
+            genASM.convertirDeclaracionesASM(Repositorio.tablaSimbolos);
+            genASM.crearArchivo(ruta);
+            genASM.guardarEncabezadoASM();
+            genASM.guardarDeclaracionesASM();
+            genASM.guardarSegmentoCodigo();
+            genASM.guardarCuerpoASM();
+            genASM.guardarFinalASM();
+            genASM.cerrar();
+
+            consola.append("\n" + SEPARADOR);
+            consola.append("                      ✓ CÓDIGO ENSAMBLADOR GENERADO\n");
+            consola.append(SEPARADOR);
+            consola.append("Archivo .asm: " + GeneradorASM.obtenerRutaASM(ruta) + "\n");
+        } catch (Exception e) {
+            consola.append("\n[Error al generar código ensamblador]: " + e.getMessage() + "\n");
+            LOG.log(Level.SEVERE, "Error al generar código ensamblador", e);
         }
     }
 

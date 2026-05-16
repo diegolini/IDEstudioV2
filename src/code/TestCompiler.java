@@ -1,6 +1,8 @@
 package code;
 
 import code.intermedio.Generador3D;
+import code.intermedio.GeneradorASM;
+import code.intermedio.GeneradorCodigoASM;
 import code.intermedio.GeneradorCodigoIntermedio;
 import code.lexico.AnalizadorLexico;
 import code.semantico.AnalizadorSemantico;
@@ -135,6 +137,26 @@ public class TestCompiler {
             System.out.println("Contenido del archivo .3d:");
             System.out.println("-----------------------------------------");
             System.out.println(Files.readString(Paths.get(ruta3D), StandardCharsets.UTF_8));
+            System.out.println("-----------------------------------------");
+
+            // 6. Ensamblador
+            GeneradorASM genASM = new GeneradorASM();
+            genASM.inicializar();
+            new GeneradorCodigoASM(genASM).generar(TokenTipo.FIN);
+            genASM.convertirDeclaracionesASM(Repositorio.tablaSimbolos);
+            genASM.crearArchivo(filePath);
+            genASM.guardarEncabezadoASM();
+            genASM.guardarDeclaracionesASM();
+            genASM.guardarSegmentoCodigo();
+            genASM.guardarCuerpoASM();
+            genASM.guardarFinalASM();
+            genASM.cerrar();
+
+            String rutaASM = GeneradorASM.obtenerRutaASM(filePath);
+            System.out.println("Código ensamblador generado en: " + rutaASM);
+            System.out.println("Contenido del archivo .asm:");
+            System.out.println("-----------------------------------------");
+            System.out.println(Files.readString(Paths.get(rutaASM), StandardCharsets.UTF_8));
             System.out.println("-----------------------------------------");
 
         } catch (Exception e) {

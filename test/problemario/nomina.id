@@ -1,0 +1,178 @@
+inicio {
+    var entero numEmpleados;
+    var entero opcion;
+    var decimal horas;
+    var decimal tarifa;
+
+    var entero i := 0, conExtra := 0, conImpuesto := 0;
+    var decimal salarioBase := 0.0, salarioExtra := 0.0;
+    var decimal salarioBruto := 0.0, salarioNeto := 0.0;
+    var decimal impuesto := 0.0, totalNomina := 0.0;
+    var decimal salarioMax := 0.0, salarioMin := 99999.99;
+    var decimal promedio := 0.0;
+    var texto   empresa     := "Tecnologias IDE S.A.";
+    var texto   encabezado  := "=== Nomina Semanal ===";
+    var texto   despedida   := "";
+    var logico  procesoOk   := cierto;
+
+    const decimal HORAS_BASE         := 40.0;
+    const decimal MULTIPLICADOR_EXTRA := 1.5;
+    const decimal SEGURO              := 50.0;
+    const decimal TASA_IMPUESTO       := 0.10;
+    const decimal UMBRAL_IMPUESTO     := 500.0;
+    const entero  MAX_EMPLEADOS       := 20;
+
+    i := 1;
+    opcion := 0;
+    despedida := "Programa iniciado";
+
+    mostrar(encabezado);
+    mostrar(empresa);
+    mostrar(despedida);
+    mostrar("Cuantos empleados procesara? (1..20):");
+    leer(numEmpleados);
+
+    si (numEmpleados < 1 -o- numEmpleados > MAX_EMPLEADOS) {
+        mostrar("Rango invalido. Se usara 3 empleados.");
+        numEmpleados := 3;
+    } sino si (numEmpleados :: 1 -y- procesoOk :: cierto) {
+        mostrar("Procesando un solo empleado.");
+    } sino {
+        mostrar("Cantidad de empleados aceptada.");
+    }
+
+    isac (var entero k := 1; k <= numEmpleados; ++> k) {
+        mostrar("--- Empleado numero ---");
+        mostrar(k);
+        mostrar("Horas trabajadas esta semana:");
+        leer(horas);
+        mostrar("Tarifa por hora:");
+        leer(tarifa);
+
+        var logico datosValidos := cierto;
+        si (horas < 0.0 -o- tarifa < 0.0) {
+            mostrar("Datos invalidos. Empleado descartado.");
+            datosValidos := falso;
+        }
+
+        si (datosValidos :: cierto) {
+            si (horas > HORAS_BASE) {
+                salarioBase  := HORAS_BASE * tarifa;
+                salarioExtra := (horas - HORAS_BASE) * tarifa * MULTIPLICADOR_EXTRA;
+                conExtra     := conExtra + 1;
+            } sino {
+                salarioBase  := horas * tarifa;
+                salarioExtra := 0.0;
+            }
+
+            salarioBruto := salarioBase + salarioExtra;
+
+            si (salarioBruto >= UMBRAL_IMPUESTO -y- -n- (salarioBruto :: 0.0)) {
+                impuesto    := salarioBruto * TASA_IMPUESTO;
+                conImpuesto := conImpuesto + 1;
+            } sino {
+                impuesto := 0.0;
+            }
+
+            salarioNeto := (salarioBruto - impuesto) - SEGURO;
+            totalNomina := totalNomina + salarioNeto;
+
+            si (salarioNeto > salarioMax) {
+                salarioMax := salarioNeto;
+            }
+
+            si (salarioNeto < salarioMin -y- salarioNeto > 0.0) {
+                salarioMin := salarioNeto;
+            }
+
+            mostrar("Salario bruto:");
+            mostrar(salarioBruto);
+            mostrar("Salario neto:");
+            mostrar(salarioNeto);
+        }
+    }
+
+    si (numEmpleados > 0) {
+        promedio := (totalNomina * 1.0) / numEmpleados;
+    }
+
+    mostrar("=== MENU DE REPORTES ===");
+    mostrar("1 = Total de nomina pagada");
+    mostrar("2 = Empleados con extras o impuesto");
+    mostrar("3 = Estadisticas (max, min, promedio)");
+    mostrar("4 = Reporte completo");
+    mostrar("Elija una opcion:");
+    leer(opcion);
+
+    suich (opcion) {
+        caso 1:
+            mostrar("Total de nomina pagada:");
+            mostrar(totalNomina);
+            rompe;
+        caso 2:
+            mostrar("Empleados con horas extra:");
+            mostrar(conExtra);
+            mostrar("Empleados que pagaron impuesto:");
+            mostrar(conImpuesto);
+            rompe;
+        caso 3:
+            mostrar("Salario maximo:");
+            mostrar(salarioMax);
+            mostrar("Salario minimo:");
+            mostrar(salarioMin);
+            mostrar("Promedio salarial:");
+            mostrar(promedio);
+            rompe;
+        caso 4:
+            mostrar("=== REPORTE COMPLETO ===");
+            mostrar("Total nomina:");
+            mostrar(totalNomina);
+            mostrar("Maximo:");
+            mostrar(salarioMax);
+            mostrar("Minimo:");
+            mostrar(salarioMin);
+            mostrar("Promedio:");
+            mostrar(promedio);
+            mostrar("Con horas extra:");
+            mostrar(conExtra);
+            mostrar("Con impuesto:");
+            mostrar(conImpuesto);
+            rompe;
+        defecto:
+            mostrar("Opcion no reconocida.");
+            rompe;
+    }
+
+    mostrar("Generando resumen final en:");
+    i := 3;
+    diego (i > 0 -y- procesoOk :: cierto) {
+        mostrar(i);
+        i := i - 1;
+    }
+
+    mostrar("Empleados procesados (orden inverso):");
+    isac (var entero m := numEmpleados; m >= 1; --< m) {
+        mostrar(m);
+    }
+
+    var entero firmas := 0;
+    mostrar("Firma del reporte:");
+    repite {
+        mostrar(empresa);
+        firmas := firmas + 1;
+    } hasta (firmas < 2);
+
+    despedida := "=== Nomina procesada " &+ "con exito ===";
+    mostrar(despedida);
+
+    si (totalNomina > 0.0 -y- numEmpleados > 0) {
+        mostrar("Resultado: nomina valida.");
+    } sino si (totalNomina :: 0.0) {
+        mostrar("Resultado: no se pago a ningun empleado.");
+    } sino {
+        mostrar("Resultado: revise los datos ingresados.");
+    }
+
+    mostrar("=== FIN DEL PROGRAMA ===");
+
+} fin

@@ -1,0 +1,38 @@
+inicio {
+    var entero a := 10;
+    var entero b := 3;
+    var entero r;
+    var texto saludo := "resultado:";
+
+    -# expresion aritmetica con +, -, *, /, %
+    r := (a + b) * 2 - a / b + a % b;
+
+    mostrar(saludo);
+    mostrar(r);
+
+    -# condicional simple
+    si (r > 0) {
+        mostrar("positivo");
+    } sino {
+        mostrar("no positivo");
+    }
+
+    -# while
+    var entero c := 0;
+    diego (c < 3) {
+        mostrar(c);
+        c := c + 1;
+    }
+
+    -# for
+    var entero i;
+    isac (i := 1; i <= 3; ++>i) {
+        mostrar(i);
+    }
+
+    -# leer y mostrar
+    mostrar("dame un numero:");
+    var entero x;
+    leer(x);
+    mostrar(x);
+} fin

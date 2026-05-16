@@ -1,0 +1,224 @@
+i:=0;
+conExtra:=0;
+conImpuesto:=0;
+salarioBase:=0.0;
+salarioExtra:=0.0;
+salarioBruto:=0.0;
+salarioNeto:=0.0;
+impuesto:=0.0;
+totalNomina:=0.0;
+salarioMax:=0.0;
+salarioMin:=99999.99;
+promedio:=0.0;
+empresa:="Tecnologias IDE S.A.";
+encabezado:="=== Nomina Semanal ===";
+despedida:="";
+procesoOk:=cierto;
+HORAS_BASE:=40.0;
+MULTIPLICADOR_EXTRA:=1.5;
+SEGURO:=50.0;
+TASA_IMPUESTO:=0.10;
+UMBRAL_IMPUESTO:=500.0;
+MAX_EMPLEADOS:=20;
+i:=1;
+opcion:=0;
+despedida:="Programa iniciado";
+MOSTRAR encabezado;
+MOSTRAR empresa;
+MOSTRAR despedida;
+MOSTRAR "Cuantos empleados procesara? (1..20):";
+LEER numEmpleados;
+if (numEmpleados<1-o-numEmpleados>MAX_EMPLEADOS) then GOTO L1;
+GOTO L2;
+L1:
+MOSTRAR "Rango invalido. Se usara 3 empleados.";
+numEmpleados:=3;
+GOTO L3;
+L2:
+if (numEmpleados::1-y-procesoOk::cierto) then GOTO L4;
+GOTO L5;
+L4:
+MOSTRAR "Procesando un solo empleado.";
+GOTO L6;
+L5:
+MOSTRAR "Cantidad de empleados aceptada.";
+L6:
+L3:
+k:=1;
+L7:
+if (k<=numEmpleados) then GOTO L8;
+GOTO L9;
+L8:
+MOSTRAR "--- Empleado numero ---";
+MOSTRAR k;
+MOSTRAR "Horas trabajadas esta semana:";
+LEER horas;
+MOSTRAR "Tarifa por hora:";
+LEER tarifa;
+datosValidos:=cierto;
+if (horas<0.0-o-tarifa<0.0) then GOTO L10;
+GOTO L11;
+L10:
+MOSTRAR "Datos invalidos. Empleado descartado.";
+datosValidos:=falso;
+L11:
+if (datosValidos::cierto) then GOTO L12;
+GOTO L13;
+L12:
+if (horas>HORAS_BASE) then GOTO L14;
+GOTO L15;
+L14:
+T1:=HORAS_BASE*tarifa;
+salarioBase:=T1;
+T2:=horas-HORAS_BASE;
+T3:=T2*tarifa;
+T4:=T3*MULTIPLICADOR_EXTRA;
+salarioExtra:=T4;
+T5:=conExtra+1;
+conExtra:=T5;
+GOTO L16;
+L15:
+T6:=horas*tarifa;
+salarioBase:=T6;
+salarioExtra:=0.0;
+L16:
+T7:=salarioBase+salarioExtra;
+salarioBruto:=T7;
+if (salarioBruto>=UMBRAL_IMPUESTO-y--n-(salarioBruto::0.0)) then GOTO L17;
+GOTO L18;
+L17:
+T8:=salarioBruto*TASA_IMPUESTO;
+impuesto:=T8;
+T9:=conImpuesto+1;
+conImpuesto:=T9;
+GOTO L19;
+L18:
+impuesto:=0.0;
+L19:
+T10:=salarioBruto-impuesto;
+T11:=T10-SEGURO;
+salarioNeto:=T11;
+T12:=totalNomina+salarioNeto;
+totalNomina:=T12;
+if (salarioNeto>salarioMax) then GOTO L20;
+GOTO L21;
+L20:
+salarioMax:=salarioNeto;
+L21:
+if (salarioNeto<salarioMin-y-salarioNeto>0.0) then GOTO L22;
+GOTO L23;
+L22:
+salarioMin:=salarioNeto;
+L23:
+MOSTRAR "Salario bruto:";
+MOSTRAR salarioBruto;
+MOSTRAR "Salario neto:";
+MOSTRAR salarioNeto;
+L13:
+k:=k+1;
+GOTO L7;
+L9:
+if (numEmpleados>0) then GOTO L24;
+GOTO L25;
+L24:
+T13:=totalNomina*1.0;
+T14:=T13/numEmpleados;
+promedio:=T14;
+L25:
+MOSTRAR "=== MENU DE REPORTES ===";
+MOSTRAR "1 = Total de nomina pagada";
+MOSTRAR "2 = Empleados con extras o impuesto";
+MOSTRAR "3 = Estadisticas (max, min, promedio)";
+MOSTRAR "4 = Reporte completo";
+MOSTRAR "Elija una opcion:";
+LEER opcion;
+if (opcion::1) then GOTO L27;
+if (opcion::2) then GOTO L28;
+if (opcion::3) then GOTO L29;
+if (opcion::4) then GOTO L30;
+GOTO L31;
+L27:
+MOSTRAR "Total de nomina pagada:";
+MOSTRAR totalNomina;
+GOTO L26;
+L28:
+MOSTRAR "Empleados con horas extra:";
+MOSTRAR conExtra;
+MOSTRAR "Empleados que pagaron impuesto:";
+MOSTRAR conImpuesto;
+GOTO L26;
+L29:
+MOSTRAR "Salario maximo:";
+MOSTRAR salarioMax;
+MOSTRAR "Salario minimo:";
+MOSTRAR salarioMin;
+MOSTRAR "Promedio salarial:";
+MOSTRAR promedio;
+GOTO L26;
+L30:
+MOSTRAR "=== REPORTE COMPLETO ===";
+MOSTRAR "Total nomina:";
+MOSTRAR totalNomina;
+MOSTRAR "Maximo:";
+MOSTRAR salarioMax;
+MOSTRAR "Minimo:";
+MOSTRAR salarioMin;
+MOSTRAR "Promedio:";
+MOSTRAR promedio;
+MOSTRAR "Con horas extra:";
+MOSTRAR conExtra;
+MOSTRAR "Con impuesto:";
+MOSTRAR conImpuesto;
+GOTO L26;
+L31:
+MOSTRAR "Opcion no reconocida.";
+L26:
+MOSTRAR "Generando resumen final en:";
+i:=3;
+L32:
+if (i>0-y-procesoOk::cierto) then GOTO L33;
+GOTO L34;
+L33:
+MOSTRAR i;
+T15:=i-1;
+i:=T15;
+GOTO L32;
+L34:
+MOSTRAR "Empleados procesados (orden inverso):";
+m:=numEmpleados;
+L35:
+if (m>=1) then GOTO L36;
+GOTO L37;
+L36:
+MOSTRAR m;
+m:=m-1;
+GOTO L35;
+L37:
+firmas:=0;
+MOSTRAR "Firma del reporte:";
+L38:
+MOSTRAR empresa;
+T16:=firmas+1;
+firmas:=T16;
+if (firmas<2) then GOTO L38;
+GOTO L39;
+L39:
+T17:=0&+0;
+despedida:=T17;
+MOSTRAR despedida;
+if (totalNomina>0.0-y-numEmpleados>0) then GOTO L40;
+GOTO L41;
+L40:
+MOSTRAR "Resultado: nomina valida.";
+GOTO L42;
+L41:
+if (totalNomina::0.0) then GOTO L43;
+GOTO L44;
+L43:
+MOSTRAR "Resultado: no se pago a ningun empleado.";
+GOTO L45;
+L44:
+MOSTRAR "Resultado: revise los datos ingresados.";
+L45:
+L42:
+MOSTRAR "=== FIN DEL PROGRAMA ===";

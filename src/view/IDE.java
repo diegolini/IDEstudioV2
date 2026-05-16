@@ -621,18 +621,32 @@ public class IDE extends javax.swing.JFrame implements Runnable {
 
         String ruta3D = code.intermedio.Generador3D.obtenerRuta3D(rutaArchivo);
         java.nio.file.Path p = java.nio.file.Paths.get(ruta3D);
-        if (!java.nio.file.Files.exists(p)) {
-            return;
+        if (java.nio.file.Files.exists(p)) {
+            try {
+                String contenido = java.nio.file.Files.readString(
+                        p, java.nio.charset.StandardCharsets.UTF_8);
+                jTextArea1.append("\n--- EJECUCIÓN: contenido de " + p.getFileName() + " ---\n");
+                jTextArea1.append(contenido);
+                jTextArea1.append("\n--- fin ejecución ---\n");
+            } catch (java.io.IOException ioe) {
+                logger.log(java.util.logging.Level.WARNING,
+                        "No se pudo leer el archivo .3d generado", ioe);
+            }
         }
-        try {
-            String contenido = java.nio.file.Files.readString(
-                    p, java.nio.charset.StandardCharsets.UTF_8);
-            jTextArea1.append("\n--- EJECUCIÓN: contenido de " + p.getFileName() + " ---\n");
-            jTextArea1.append(contenido);
-            jTextArea1.append("\n--- fin ejecución ---\n");
-        } catch (java.io.IOException ioe) {
-            logger.log(java.util.logging.Level.WARNING,
-                    "No se pudo leer el archivo .3d generado", ioe);
+
+        String rutaASM = code.intermedio.GeneradorASM.obtenerRutaASM(rutaArchivo);
+        java.nio.file.Path pAsm = java.nio.file.Paths.get(rutaASM);
+        if (java.nio.file.Files.exists(pAsm)) {
+            try {
+                String contenido = java.nio.file.Files.readString(
+                        pAsm, java.nio.charset.StandardCharsets.UTF_8);
+                jTextArea1.append("\n--- ENSAMBLADOR: contenido de " + pAsm.getFileName() + " ---\n");
+                jTextArea1.append(contenido);
+                jTextArea1.append("\n--- fin ensamblador ---\n");
+            } catch (java.io.IOException ioe) {
+                logger.log(java.util.logging.Level.WARNING,
+                        "No se pudo leer el archivo .asm generado", ioe);
+            }
         }
     }//GEN-LAST:event_jmenuCompilaryCorrerActionPerformed
 
